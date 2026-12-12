@@ -107,7 +107,8 @@ def structural_checks():
     assert len(labels) == len(set(labels))
     assert set(re.findall(r"\\(?:eqref|ref)\{([^{}]+)\}", text)) <= set(labels)
     keys = set(re.findall(r"\\bibitem\{([^{}]+)\}", text))
-    assert set(re.findall(r"\\cite(?:\[[^\]]*\])?\{([^{}]+)\}", text)) == keys
+    cited = {key.strip() for group in re.findall(r"\\cite(?:\[[^\]]*\])?\{([^{}]+)\}", text) for key in group.split(",")}
+    assert cited == keys
     tags = re.findall(r"\\tag\{([^{}]+)\}", text)
     assert len(tags) == len(set(tags))
     assert all(ord(character) >= 32 or character in "\t\n" for character in text)
