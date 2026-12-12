@@ -29,6 +29,9 @@ stopped clocks. It uses conservation laws that gradient descent satisfies only a
 feature under a change of sign of two of its factors.
 \end{abstract}
 
+\noindent\textbf{Keywords:} diagonal linear networks, implicit bias, gradient descent, gradient flow, incremental learning.\\
+\textbf{MSC 2020:} 68T07, 90C26, 37N40.
+
 \section{Introduction}
 
 Diagonal linear networks are a standard model for the implicit bias of gradient methods. With a small initialization,
@@ -75,10 +78,14 @@ convergent trajectories for all sufficiently small positive \(s\).
 Their predictor limits converge to \((0,0,10/7,-10/49)\) as \(s\downarrow0\).
 \end{theorem}
 
+In words: for any small fixed step, gradient descent started near zero ends, in the small-initialization limit, at
+the same interpolant as gradient flow. Feature~1 grows first and is switched off again, features~3 and~4 survive with
+the same signs and sizes, and the step size does not enter the limit.
+
 \begin{remark}\label{rem:dual}
 The vector $k_*=(0,0,10/7,-10/49)$ is the unique minimizer of $\sum_i(Pk_i^++Mk_i^-)$ subject to $Ak=y$. Put
 $p=(10P/7+10M/49,\,-10M/7)$. Then $v_3^\top p=P$ and $v_4^\top p=-M$, while $v_1^\top p=10P/7-25M/49$ and
-$v_2^\top p=5P/7-65M/49$ lie strictly between $-M$ and $P$ exactly when $21/25<\rho<35/16$, which holds by
+$v_2^\top p=5P/7-65M/49$ lie strictly between $-M$ and $P$ exactly when $21/25<\rho<35/16$, where $\rho=M/P$ (Section~\ref{sec:clocks}), which holds by
 \eqref{eq:ratio}. So $p$ is a dual certificate: for every $k$ with $Ak=y$,
 $\sum_i(Pk_i^++Mk_i^-)\ge\sum_i k_i\,v_i^\top p=y^\top p$, with equality only if $k_1=k_2=0$, $k_3\ge0$ and $k_4\le0$, and
 the independence of $v_3,v_4$ then gives $k=k_*$.
@@ -173,7 +180,7 @@ subinterval of \((-M,P)\) gives \(c_i=O(s)\).
 For flow \(ab=D_0(c)\), so the identity holds without error.
 For descent each loss of relative squared gap per step is
 \(O(\eta^2\delta_s^2)\), because the squared gap bounds give
-\(|a|+|b|=O(\delta_s)\) at update origins. There are at most
+\(|a|+|b|=O(\delta_s)\) on the interval. There are at most
 \(C/(s\eta)+1\) such steps. Thus each gap, divided by its initial
 value, is \(1+O(\eta\delta_s^2/s)\) by the product inequality
 \(0\le1-\prod_j(1-u_j)\le\sum_j u_j\) for \(0\le u_j\le1\).
@@ -193,6 +200,7 @@ estimate follow from \(\delta_s/s\to\infty\) and inversion of
 \end{proof}
 
 \section{Estimates for the transitions}
+This section collects the estimates used at every transition between two phases.
 For a feature \(j\) with an order-one positive coefficient, set
 \[
  \mu_j=\frac{v_j^\top y}{\norm{v_j}^2},
@@ -231,7 +239,7 @@ Second, after a cutoff hit with prescribed sign \(\sigma\in\{-1,1\}\),
 the feature reaches fixed magnitude \(b_*>0\) in physical time
 \(O(1/\delta_s)\) whenever \(\sigma g\ge\kappa>0\) up to that event.
 For \(x=\sigma c\ge\delta_s\), \eqref{eq:ab} gives
-\(x^+-x\ge\eta\kappa x^2\) and \(x^+\le2x\) for small enough
+\(x^+-x\ge\eta\kappa x^2\) and \(x^+\le2x\) for sufficiently small
 steps, so \(1/x-1/x^+\ge\eta\kappa/2\).
 Flow uses \(\dot x\ge\kappa x^2\). Reducing \(b_*\) if needed
 gives \(x\le2b_*\) at the event. Both comparisons hold along
@@ -310,6 +318,8 @@ limiting value in the table is zero. Inactive blocks that are
 \(O(s)\) at the start remain \(O(s)\) in each such transition.
 
 \section{Selection of the features}
+This section follows the phases in order and records, at each transition, which feature leaves the origin and
+with which sign.
 The relevant projections and correlations are
 \[
 \begin{array}{c|rrrr}
@@ -321,7 +331,7 @@ The relevant projections and correlations are
 \tag{8}\label{eq:table}
 \]
 In the following argument choose the tracking radius \(E>0\)
-small enough that the indicated strict drive signs near
+so small that the indicated strict drive signs near
 \(r_1,r_3\) persist. For the interval near \(r_3\), in particular,
 require \(-3/50\le g_1\le-1/25\). Choose the fixed magnitude
 \(b_*>0\) sufficiently small that these signs and the
@@ -428,7 +438,7 @@ boundary times from entry are
 \]
 Both are positive, \(L_4<L_2\) is equivalent to
 \(\rho<35/16\), and \(L_4<55P/4<14P\).
-The boundary-hit comparison now gives a negative hit
+The boundary-hit comparison gives a negative hit
 of feature 4 at scaled time \(L_4+o(1)\) from entry.
 Feature 2 is still interior and feature 1 is already \(O(s)\).
 Feature 4 reaches \(-b_*\) in scaled time \(o(1)\);
@@ -461,6 +471,8 @@ applies to it. Applying \(S\) again, the original trajectory enters any prescrib
 \(\theta_*\) defined in Section~\ref{sec:final}, with \(|c_1|+|c_2|=O(s)\).
 
 \section{Convergence after the final transition}\label{sec:final}
+This section shows that after the last transition both gradient descent and gradient flow converge to a single
+state, which completes the proof of Theorem~\ref{thm:main}.
 Write \(q=(10/49)^{1/3}\) and \(\theta_*\) for the state with blocks
 \(0\) for features 1 and 2, \((u_3,u_3,u_3)\) with \(u_3=(10/7)^{1/3}\) for feature 3 and \((q,q,-q)\) for
 feature 4, so that \(k(\theta_*)=(0,0,10/7,-10/49)\). In a closed ball of fixed sufficiently small
@@ -527,7 +539,9 @@ steps the positivity of the factors \(a,b\) can fail (a step with \(\eta g=-3/2\
 \item \emph{Tied factors.} With \(s(1,1,1)\) in every feature, each block stays balanced under flow and a positively
 initialized feature cannot become negative, so the flow limit is different. For tied initializations Bartolomaeus
 and Rauhut~\cite{br} prove convergence of gradient descent to a global minimizer. Can their analysis be combined with
-the clocks used here to describe the iterated limit for differences of tied powers?
+the clocks used here to describe the iterated limit for differences of tied powers? The clocks of
+Section~\ref{sec:clocks} are built from the two gap parameters in \(D_0\), and both vanish for tied factors, so the
+present argument does not reach that case.
 
 \item \emph{Stochastic and adaptive methods.} Zhao et al.~\cite[Section~8.1]{zhao} also mention adaptive methods. For
 stochastic gradient descent on this example, with one of the two samples drawn at each step, is the iterated limit
@@ -540,7 +554,7 @@ the earlier phases are deterministic.
 table, the column minors, the restricted least-squares fits of \eqref{eq:finite}, the clock-order boundary, the dual
 certificate of the flow limit and the boundary cases of the single-block update. The script \texttt{verify.py} checks the
 update identities \eqref{eq:mob} and runs gradient descent three times, at initialization scales \(0.003\) and \(0.001\) and steps \(0.04\) and \(0.02\), recording the order and signs of the activations.
-Their outputs are \texttt{CHECK.log} and \texttt{VERIFY.log}. All are distributed with the source files at
+Running them writes \texttt{CHECK.log} and \texttt{VERIFY.log}. The scripts, their logs and the compiled paper are distributed with the source files at
 \url{https://github.com/yspennstate/fixed-step-gradient-descent-reaches-the-flow-limit-in-an-untied-cubic-diagonal-network}. The work used Math
 Brain~\cite{MathBrainRepo}.\par}
 
@@ -563,15 +577,16 @@ These entities are included in the funding declaration above.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
-project and its list of problems, from which the question of Zhao et al.~\cite[Section~8.1]{zhao} was taken. An OpenAI
+project, its goals and its list of problems, from which the question of Zhao et al.~\cite[Section~8.1]{zhao} was taken. An OpenAI
 Codex session (model gpt-6.2-sol) wrote the proof and
 \texttt{verify.py}. A second Codex session of the same model, given the manuscript as a blind auditor, checked the
 argument section by section, derived the flow limit independently by a convex dual certificate, supplied the symmetry argument of Lemma~\ref{lem:sym} for the final transition, and wrote
 \texttt{check\_exact.py}. A Claude Opus 5.5 (Anthropic) session, which consulted a second Claude model acting as
-reviewer, checked the correction and the capacity inequality by hand, checked the statements cited from \cite{zhao},
-\cite{br}, \cite{wah} and \cite{lmrvv} against the sources, and wrote the present text and the open problems. The flow
+reviewer, checked the symmetry step of Lemma~\ref{lem:sym} and the capacity inequality by hand, checked the statements cited from \cite{zhao,br,wah,lmrvv} against the sources, and wrote the present text and the open problems. The flow
 theory, the example and the recursive algorithm are due to Zhao, Wang, Yang, Bai and Zhang~\cite{zhao}; the new part is
-the fixed-step statement of Theorem~\ref{thm:main}. No proof assistant was used. The human author directed and
+the fixed-step statement of Theorem~\ref{thm:main}. No proof assistant was used. The script \texttt{check\_exact.py} works in exact rational arithmetic. The script
+\texttt{verify.py} runs gradient descent in double precision, stops at residual norm $10^{-11}$ and checks that the
+predictor is within $10^{-3}$ of $(0,0,10/7,-10/49)$; these runs illustrate the theorem and are not part of its proof. The human author directed and
 authorized the final release of this paper, stands behind every mathematical claim, citation and any remaining error,
 and assumes full and sole scholarly responsibility.
 
