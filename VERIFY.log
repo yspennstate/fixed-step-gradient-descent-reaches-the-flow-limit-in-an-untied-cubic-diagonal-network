@@ -1,0 +1,19 @@
+Command: python3 verify.py
+Seed: none, deterministic; 4 features, 3 factors per feature, 2 responses.
+Smoke tests: cutoff |c| >= 0.2 and residual tolerance 1e-11.
+Memory estimate before run: <128 MiB, no rollout arrays retained.
+Exact checks passed: projections, three plateaus, last tie 55/4, equal cost 15/8,
+dual strictness, positive-tied obstruction, gap reversal, and product identities.
+TeX structural checks passed: environments, grouping, math delimiters,
+equation labels, tags and citation keys.
+s=0.003 eta=0.04 n=59184 cap=100000 ||r||=9.97e-12
+  cutoff (feature, sign, scaled time): [(1, 1, 0.49416), (3, 1, 1.90236), (4, -1, 6.58668)]
+  predictor: [1.994956685e-06, -5.730266344e-05, 1.428609509, -0.2040066367]
+s=0.001 eta=0.04 n=171749 cap=300000 ||r||=9.97e-12
+  cutoff (feature, sign, scaled time): [(1, 1, 0.50388), (3, 1, 1.99024), (4, -1, 6.6982)]
+  predictor: [7.488428374e-08, -2.420664954e-06, 1.428573051, -0.2040784598]
+s=0.001 eta=0.02 n=343444 cap=600000 ||r||=9.99e-12
+  cutoff (feature, sign, scaled time): [(1, 1, 0.50378), (3, 1, 1.9907), (4, -1, 6.6969)]
+  predictor: [7.495187595e-08, -2.422959568e-06, 1.428573052, -0.2040784567]
+Peak resident memory: 10564 KiB.
+Exit code: 0.
