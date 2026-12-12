@@ -1,0 +1,617 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{Fixed-step gradient descent reaches the flow limit in an untied cubic diagonal network}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Zhao, Wang, Yang, Bai and Zhang characterized the limit of gradient flow on diagonal linear networks as the
+initialization scale tends to zero, and asked to what extent their results extend to gradient descent. We treat one
+instance of this question: a depth-three diagonal network with four features and untied factors, initialized at
+$s(3,2,1)$ in every feature, on the two-sample example of their experiments. We prove that for every sufficiently small fixed step,
+gradient descent converges for all small $s>0$, and its limiting predictor tends, as $s\to0$, to the vector
+$(0,0,10/7,-10/49)$ that gradient flow reaches. The proof follows the incremental learning phases one at a time with
+stopped clocks. It uses conservation laws that gradient descent satisfies only approximately, and the symmetry of each
+feature under a change of sign of two of its factors.
+\end{abstract}
+
+\section{Introduction}
+
+Diagonal linear networks are a standard model for the implicit bias of gradient methods. With a small initialization,
+gradient flow learns one coordinate at a time, and its limit as the initialization scale tends to zero minimizes a
+weighted $\ell_1$-type objective among the interpolating predictors. Zhao, Wang, Yang, Bai and Zhang~\cite{zhao} proved
+such a characterization for deep diagonal networks and general two-layer diagonal networks under generic
+initialization directions: the flow follows a recursive algorithm \cite[Theorem~4.5]{zhao}, and its limit minimizes
+$\sum_i(t_i^+k_i^++t_i^-k_i^-)$ subject to interpolation, with weights $t_i^\pm$ determined by the initialization
+direction \cite[Corollary~4.6]{zhao}. Their analysis is for gradient flow, and they note that ``the extent to which our
+results extend to these more realistic optimization settings remains an open question'' \cite[Section~8.1]{zhao},
+the settings being gradient descent and adaptive methods. They also point out \cite[Section~8.2]{zhao} that the
+invariant manifolds on which their analysis rests are curved in general, so that gradient descent does not preserve
+them exactly, and that this is visible in their experiments.
+
+For gradient descent on diagonal networks, Bartolomaeus and Rauhut~\cite{br} treat parameterizations in which the
+predictor is a coordinatewise power of one vector, or a difference of two such powers, and prove convergence to a global
+minimizer under step-size assumptions \cite[Theorem~3.11]{br}. Wind, Antun and Hansen~\cite{wah} compare gradient
+descent with gradient flow for diagonal networks at a fixed initialization, with a step-size bound that depends on the
+initialization scale \cite[Theorem~2.3]{wah}, and Labarri\`ere, Molinari, Rosasco, Vega and Villa~\cite{lmrvv} give
+convergence rates for gradient flow on deep diagonal networks \cite[Theorem~2]{lmrvv}. None of these covers untied
+factors with a step that is held fixed while the initialization scale tends to zero. That is the order of limits we
+consider. We prove that, in one example from \cite{zhao} with untied cubic factors, gradient descent with any fixed
+small step reaches the same limiting predictor as gradient flow (Theorem~\ref{thm:main}).
+
+We work with the example of \cite[Section~7 and Appendix~C.1]{zhao}. Let
+\[
+ A=\begin{pmatrix}1&1/2&7/10&0\\1/2&1&1/10&7/10\end{pmatrix},
+ \qquad y=(1,0)^\top .
+\]
+For each feature \(i\in\{1,2,3,4\}\), let \(k_i=a_i b_i c_i\), with
+real factors initialized at \(s(3,2,1)\) for \(s>0\). Write
+\(\theta=((a_i,b_i,c_i))_{i=1}^4\) and
+\(F(\theta)=\norm{Ak-y}^2/2\), with the Euclidean norm.
+For this initialization the weights of \cite[Assumption~4.4 and Corollary~4.6]{zhao} are $t_i^+=P$ and $t_i^-=M$,
+the two clock capacities defined in Section~\ref{sec:clocks}, and Remark~\ref{rem:dual} identifies the minimizer as
+$(0,0,10/7,-10/49)$. The same vector ends the recursive algorithm in \cite[Appendix~C.1]{zhao}, where these data are
+used with other feature maps and with all weights equal to one. The squared differences of the factors, which gradient flow conserves, are only
+approximately conserved by gradient descent; we control the error along the whole trajectory.
+
+\begin{theorem}\label{thm:main}
+There is \(\eta_0>0\) such that for every fixed \(0<\eta<\eta_0\),
+both gradient descent with step \(\eta\) and gradient flow have
+convergent trajectories for all sufficiently small positive \(s\).
+Their predictor limits converge to \((0,0,10/7,-10/49)\) as \(s\downarrow0\).
+\end{theorem}
+
+\begin{remark}\label{rem:dual}
+The vector $k_*=(0,0,10/7,-10/49)$ is the unique minimizer of $\sum_i(Pk_i^++Mk_i^-)$ subject to $Ak=y$. Put
+$p=(10P/7+10M/49,\,-10M/7)$. Then $v_3^\top p=P$ and $v_4^\top p=-M$, while $v_1^\top p=10P/7-25M/49$ and
+$v_2^\top p=5P/7-65M/49$ lie strictly between $-M$ and $P$ exactly when $21/25<\rho<35/16$, which holds by
+\eqref{eq:ratio}. So $p$ is a dual certificate: for every $k$ with $Ak=y$,
+$\sum_i(Pk_i^++Mk_i^-)\ge\sum_i k_i\,v_i^\top p=y^\top p$, with equality only if $k_1=k_2=0$, $k_3\ge0$ and $k_4\le0$, and
+the independence of $v_3,v_4$ then gives $k=k_*$.
+\end{remark}
+
+For gradient flow the theorem is a case of \cite[Corollary~4.6]{zhao}; the flow is included because the same estimates
+prove both statements. The new part is the statement for gradient descent. The argument follows the learning phases of
+the flow: feature~1 activates positively, feature~3 positively, feature~1 returns to the scale of the initialization,
+and feature~4 activates negatively; the order is decided by explicit clocks, and the last step is a contraction near
+the final interpolating state. The step $\eta$ is fixed first, and every estimate is uniform in $s$. The symbols are collected in Appendix~\ref{app:notation}.
+
+\section{Product dynamics and clocks}\label{sec:clocks}
+This section records the update of a single feature, the approximate conservation laws it satisfies, and the clock
+that measures how long an inactive feature takes to leave the scale of the initialization.
+
+Write \(v_i\) for column \(i\) of \(A\), \(r=y-Ak\), and
+\(g_i=v_i^\top r\). In discrete time use physical time \(t=n\eta\), with
+the state constant on each interval \([n\eta,(n+1)\eta)\).
+An integral in physical time for descent uses this convention, with
+summation at grid endpoints. Scaled time is \(\tau=st\).
+
+On a single block, suppress the index and set \(d=\eta g\),
+\(m=a^2 b^2+a^2 c^2+b^2 c^2\). The descent update is
+\((a,b,c)^+=(a+d bc,b+d ac,c+d ab)\). Direct multiplication gives
+\begin{align*}
+ (a^+)^2-(c^+)^2&=(a^2-c^2)(1-d^2b^2),&
+ (b^+)^2-(c^+)^2&=(b^2-c^2)(1-d^2a^2),\\
+ k^+-k&=\eta gD,&
+ D&=m+d k(a^2+b^2+c^2)+d^2 k^2. \tag{A}\label{eq:mob}
+\end{align*}
+Flow instead preserves the two squared differences and obeys
+\(\dot k=gD\) with \(D=m\). On a bounded box
+\(\max(|a|,|b|,|c|)\le B\), the inequalities
+\(|k|(a^2+b^2+c^2)\le Bm\) and \(k^2\le B^2m\) follow by
+the pairwise arithmetic--geometric mean inequality and multiplication,
+respectively.
+For sufficiently small \(\eta\), uniformly in the box,
+\(m/2\le D\le2m\), the squared differences stay positive and at
+most \(8s^2,3s^2\), respectively, and \(a,b>0\) persist.
+Indeed, \(a,b>|c|\) and \(|d|B<1/2\) ensure positivity at the next step.
+In particular
+\[
+ c^2\le ab\le D_0(c):=\sqrt{(c^2+8s^2)(c^2+3s^2)}.
+ \tag{1}\label{eq:ab}
+\]
+We use \(\operatorname{diag}(D_i)\) for the diagonal matrix of product
+mobilities. The residual obeys
+\[
+ r^+=(I_2-\eta A\operatorname{diag}(D_i)A^\top)r,\qquad
+ \dot r=-A\operatorname{diag}(D_i)A^\top r
+ \tag{2}\label{eq:res}
+\]
+for descent and flow respectively, where \(I_2\) is the identity.
+All small-step conditions below apply on fixed boxes independent of
+\(s\). We choose \(\eta_0\) to satisfy them on the union of those
+boxes. The stopping estimates show that each segment remains in its box.
+
+Define
+\[
+\begin{gathered}
+ h(z)=\frac{1}{\sqrt{(z^2+8)(z^2+3)}},\qquad
+ H_s(c)=\int_1^{c/s}h(z)\,dz,\\
+ I=\int_0^\infty h(z)\,dz,\qquad J=\int_0^1 h(z)\,dz,
+ \qquad P=I-J,\qquad M=I+J.
+\end{gathered}
+\]
+Then \(H_s\) is increasing, with range \((-M,P)\). Put
+\(\rho=M/P\). Since \(J\le1/\sqrt{24}\) and
+\(I\ge \int_0^\infty (z^2+8)^{-1}\,dz=\pi/(2\sqrt{8})\),
+\[
+ 0<J/I\le\frac{2}{\pi\sqrt{3}}<\frac{19}{51},
+ \qquad 1<\rho<\frac{35}{16}. \tag{3}\label{eq:ratio}
+\]
+The strict numerical comparison follows already from \(\pi>31/10\).
+
+\begin{lemma}[Clock before departure]\label{lem:clock}
+Put \(\delta_s=s^{2/3}\).
+For a feature with \(|c_i|\le\delta_s\) from initialization until
+physical time at most \(C/s\) for any fixed \(C\), uniformly on that
+interval and at its first cutoff crossing,
+\[
+ H_s(c_i(t))=s\int_0^t g_i(u)\,du+o(1).
+ \tag{4}\label{eq:clock}
+\]
+Here and below \(o(1)\) refers to \(s\downarrow0\) with fixed step
+in descent. The assertion assumes the bounded box conditions above.
+A crossing at \(+\delta_s\) gives clock value \(P+o(1)\), and one at
+\(-\delta_s\) gives \(-M+o(1)\). A clock value in a fixed compact
+subinterval of \((-M,P)\) gives \(c_i=O(s)\).
+\end{lemma}
+\begin{proof}
+For flow \(ab=D_0(c)\), so the identity holds without error.
+For descent each loss of relative squared gap per step is
+\(O(\eta^2\delta_s^2)\), because the squared gap bounds give
+\(|a|+|b|=O(\delta_s)\) at update origins. There are at most
+\(C/(s\eta)+1\) such steps. Thus each gap, divided by its initial
+value, is \(1+O(\eta\delta_s^2/s)\) by the product inequality
+\(0\le1-\prod_j(1-u_j)\le\sum_j u_j\) for \(0\le u_j\le1\).
+This implies \(ab/D_0(c)=1+o(1)\) uniformly, even at \(c=0\).
+Now \(H_s'=s/D_0\), and its second derivative has absolute value
+at most a constant times \(s/(s+|c|)^3\).
+The step in \(c\) has size \(O(\eta|g|(s+|c|)^2)\), so
+\(s+|c|\) varies by at most a factor two on the step segment for
+small \(s\). Taylor's theorem gives the clock increment as
+\(s\eta g\,ab/D_0(c)+O(s\eta^2g^2(s+|c|))\).
+The summed remainder is \(O(\eta\delta_s)\), and the summed error
+from the ratio is \(o(1)\), since \(s\eta\sum |g|\) is bounded.
+A grid endpoint at a cutoff crossing has overshoot
+\(O(\eta\delta_s^2)\). The boundary values and the interior
+estimate follow from \(\delta_s/s\to\infty\) and inversion of
+\(H_s\).
+\end{proof}
+
+\section{Estimates for the transitions}
+For a feature \(j\) with an order-one positive coefficient, set
+\[
+ \mu_j=\frac{v_j^\top y}{\norm{v_j}^2},
+ \qquad r_j=y-\mu_j v_j,\qquad e=k_j-\mu_j,\qquad
+ w=\sum_{i\ne j}\frac{v_j^\top v_i}{\norm{v_j}^2}k_i.
+\]
+As long as \(|e|\le E<\mu_j/2\), \(D_j\) is bounded above and
+away from zero uniformly: the fixed positive product and an upper
+bound on the factors give a positive lower bound on their
+magnitudes. With \(\alpha=\norm{v_j}^2D_j\),
+\[
+ e^+=(1-\eta\alpha)e-\eta\alpha w,\qquad
+ \dot e=-\alpha(e+w).
+ \tag{5}\label{eq:track}
+\]
+Consequently \(|w|\le E\) preserves \(|e|\le E\), using
+\(0\le1-\eta\alpha\le1\) in descent. Moreover, on any such interval
+\([t_0,t_1]\),
+\[
+ \int_{t_0}^{t_1}|e(t)|\,dt
+ \le C_1\left(|e(t_0)|+\int_{t_0}^{t_1}\sum_{i\ne j}|k_i(t)|\,dt\right).
+ \tag{6}\label{eq:etrack}
+\]
+Indeed, sum or integrate the absolute-value inequality obtained
+from \eqref{eq:track}, using lower and upper bounds on \(\alpha\).
+Thus when the other coefficients have scaled-time integrals \(o(1)\),
+so does \(\norm{r-r_j}\).
+
+Two further comparisons will be useful. First, if a feature begins
+with \(|c|=O(s)\) and \(g\) is bounded, then it remains \(O(s)\) for
+any interval of length \(o(1/s)\). Until the first exit from
+\(|c|\le 2C_2s\), for a fixed \(C_2>0\) greater than the starting
+ratio \(|c|/s\), equation \eqref{eq:ab} bounds the total
+displacement by \(O(s^2)o(1/s)=o(s)\), including an exit step.
+Second, after a cutoff hit with prescribed sign \(\sigma\in\{-1,1\}\),
+the feature reaches fixed magnitude \(b_*>0\) in physical time
+\(O(1/\delta_s)\) whenever \(\sigma g\ge\kappa>0\) up to that event.
+For \(x=\sigma c\ge\delta_s\), \eqref{eq:ab} gives
+\(x^+-x\ge\eta\kappa x^2\) and \(x^+\le2x\) for small enough
+steps, so \(1/x-1/x^+\ge\eta\kappa/2\).
+Flow uses \(\dot x\ge\kappa x^2\). Reducing \(b_*\) if needed
+gives \(x\le2b_*\) at the event. Both comparisons hold along
+bounded intervals with the stated hypotheses, with a first-exit
+argument enforcing the box.
+
+We next describe the finite-time transitions needed after reaching
+\(b_*\). At \(s=0\) a balanced block \((u,u,u)\) stays balanced,
+and all-zero blocks stay zero. For nonzero block values the sign
+persists by uniqueness in flow and by
+\(u^+=u(1+\eta g u)\) in descent on a bounded box with
+\(|\eta g u|<1/2\). Consider the following restricted trajectories,
+where the signs are those of the nonzero block values.
+\[
+\begin{array}{c|c|c}
+ \text{features}&\text{signs}&\text{limiting coefficients on these features}\\ \hline
+ 1&+&4/5\\
+ 1,3&+,+&0,7/5\\
+ 3,4&+,-&10/7,-10/49
+\end{array}
+\tag{7}\label{eq:finite}
+\]
+To prove the table, the suitable sign orthant intersected with a
+loss sublevel is bounded. For the first two rows the first
+component of \(Ak\) bounds the positive coefficients. For the
+third row the first component bounds \(k_3\), then the second
+component bounds \(k_4\). On a larger box choose \(\eta_0\) so
+that \(\eta A\operatorname{diag}(D_i) A^\top\) has operator norm
+at most one. Equation \eqref{eq:res} gives the descent decrease
+\(F-F^+\ge(\eta/2)\sum_i D_i g_i^2\); flow gives
+\(-\dot F=\sum_i D_i g_i^2\). These estimates preserve the
+sublevel and establish boundedness by induction for descent
+and continuation for flow. At every accumulation point
+\(g_i=0\) for each nonzero block: this follows from summability
+in descent, and from integrability and uniform continuity of
+\(\sum_i D_i g_i^2\) in flow. The bounded flow vector field and
+its polynomial derivatives give this uniform continuity.
+There are only finitely many equilibria in each orthant closure.
+For a given support the corresponding columns are independent,
+so the supported least-squares solution is unique. The
+accumulation set is a single point: continuity of flow or
+vanishing discrete increments excludes infinitely many
+transitions between disjoint neighborhoods of these finitely many
+points. Discrete increments vanish by \eqref{eq:mob} and
+summability, since their squared parameter norm is
+\(\eta^2\sum_i m_i g_i^2\).
+
+For the first row the origin is excluded by \(g_1>0\) nearby,
+which makes the positive block increase. For the second row the
+origin is excluded in the same way, and the only-1 equilibrium
+is excluded by \(g_3=1/10>0\) there. The two-column solution has
+\(k_1=-2/5,k_3=2\), outside the orthant. For the third row the
+origin is excluded by \(g_3>0\), and the only-3 equilibrium
+is excluded by \(g_4=-49/500<0\) there, which makes the negative
+block decrease. A nonzero only-4 equilibrium is impossible
+because \(v_4^\top y=0\).
+This proves \eqref{eq:finite}. All these boundedness and
+step-size assertions are uniform on compact sets of starting
+states in the indicated open sign regions.
+
+For either algorithm and each fixed physical time, trajectories
+depend continuously on their starting states on bounded regions
+where the limiting trajectory exists. In descent this is
+continuity of a finite number of polynomial maps. For flow
+the vector field is locally Lipschitz. Accordingly, an actual
+trajectory starting at a distance \(o(1)\) from a compact family
+of balanced starting states in one row of \eqref{eq:finite}
+enters any prescribed open neighborhood of that row's limiting
+point in a bounded physical time. For each balanced starting
+state there is a finite entry time, and the same time works for
+an open neighborhood of it. A finite subcover gives the bound
+for the compact family and its sufficiently small perturbations.
+The same argument permits a strict sign at entry for a block
+that is nonzero before the finite transition, even if its
+limiting value in the table is zero. Inactive blocks that are
+\(O(s)\) at the start remain \(O(s)\) in each such transition.
+
+\section{Selection of the features}
+The relevant projections and correlations are
+\[
+\begin{array}{c|rrrr}
+ \text{residual}&v_1^\top r&v_2^\top r&v_3^\top r&v_4^\top r\\ \hline
+ y&1&1/2&7/10&0\\
+ r_1=(1/5,-2/5)^\top&0&-3/10&1/10&-7/25\\
+ r_3=(1/50,-7/50)^\top&-1/20&-13/100&0&-49/500
+\end{array}
+\tag{8}\label{eq:table}
+\]
+In the following argument choose the tracking radius \(E>0\)
+small enough that the indicated strict drive signs near
+\(r_1,r_3\) persist. For the interval near \(r_3\), in particular,
+require \(-3/50\le g_1\le-1/25\). Choose the fixed magnitude
+\(b_*>0\) sufficiently small that these signs and the
+hypothesis \(|w|\le E\) in \eqref{eq:track} hold with other
+feature magnitudes \(|c_i|\le2b_*\), for small \(s\).
+This is possible by continuity and \eqref{eq:ab}. A compact
+box contains the resulting tracking regions, ramps and
+transition neighborhoods. The reduced sublevel boxes in
+\eqref{eq:finite} may be chosen using starting coefficients
+in these fixed bounded sets. The positive radii and all boxes
+are independent of \(s,\eta\).
+
+Initially all coefficients are \(O(\delta_s^3)\) up to
+the first cutoff crossing. On every stopped scaled interval of
+bounded length, \(r=y+o(1)\) uniformly. Thus the clocks in
+Lemma~\ref{lem:clock} are uniformly the linear clocks with
+slopes given by the first row of \eqref{eq:table}, to error
+\(o(1)\). Their first boundary hit is positive for feature 1 at
+scaled time \(P\); the clocks of the remaining features are
+strictly interior there. More explicitly an earlier hit would
+contradict the clock estimate at that hit, and absence of a hit
+up to any sufficiently small fixed time beyond \(P\) would put
+the first clock above \(P\). This proves convergence of the event
+time and selects the feature. The other \(c_i\) are \(O(s)\)
+at the event. Feature 1 reaches \(b_*\) with \(g_1\) uniformly
+positive, and the other features stay \(O(s)\) by the two
+comparisons. These estimates apply up to first exit and
+exclude an earlier loss of the sign or box conditions.
+The gap bounds imply the state is asymptotic to a balanced
+one-feature state at the end of the ramp. The first row of
+\eqref{eq:finite} brings the trajectory to
+\(|k_1-\mu_1|<E/2\) in bounded physical time.
+The ramp and the finite transition consume \(o(1)\) scaled time.
+The surviving clocks at this entry are therefore
+\((P/2,7P/10,0)+o(1)\) for features \(2,3,4\).
+
+Near the only-1 equilibrium, track feature 1 using
+\eqref{eq:track} up to the next cutoff of features \(2,3,4\)
+or until scaled time \(4P\) has elapsed from entry. Each of
+their coefficients is \(O(\delta_s^3)\) on the stopped interval.
+Hence \eqref{eq:etrack} gives scaled integral error \(o(1)\)
+in the replacement of \(r\) by \(r_1\). The three surviving
+clocks evolve with the second row of \eqref{eq:table} to
+uniform error \(o(1)\). Feature 3 first reaches its positive
+boundary after a further \(3P+o(1)\) scaled time; the other
+clocks there are \(-2P/5\) and \(-21P/25\) to error \(o(1)\).
+Both are strictly interior by \eqref{eq:ratio}. The same
+earlier-hit and no-hit comparisons as for feature 1 apply.
+Feature 3 reaches \(b_*\) in scaled time \(o(1)\) with
+positive drive, while keeping the feature 1 tracking band
+and the other blocks \(O(s)\). The ramp endpoint approaches
+a compact family of balanced states with features 1 and 3
+positive and the others zero. The second row of
+\eqref{eq:finite} brings the actual trajectory in bounded
+physical time to \(|k_3-\mu_3|<E/2\) and \(0<c_1<b_*/2\).
+The clocks of features 2 and 4 remain
+\(-2P/5+o(1)\) and \(-21P/25+o(1)\).
+
+During the next interval track feature 3 until feature 2
+or 4 reaches a cutoff, subject to a horizon of \(14P\)
+additional scaled time. Provisionally stop also at a negative
+cutoff for feature 1. Throughout the stopped interval
+\eqref{eq:track} applies and \(-3/50\le g_1\le-1/25\):
+while positive, \(c_1\) decreases from below \(b_*/2\);
+while negative it is bounded by the provisional cutoff.
+These conditions are preserved up to the indicated stopping
+events by the band invariance and the choice of \(b_*\).
+
+The negative cutoff for feature 1 cannot intervene. After a
+crossing of zero, the first nonpositive value is \(O(\eta s^2)\)
+in descent and zero in flow. For the former, the step bound
+\(|\Delta c_1|\le C\eta(s+c_1)^2\) implies that a positive
+update origin capable of crossing zero is \(O(\eta s^2)\):
+if \(c_1\ge s\) crossing is impossible for a small step on
+the box, and if \(c_1<s\) the bound is \(4C\eta s^2\).
+On the subsequent nonpositive leg use
+\(H_s(c_1)-H_s(0)\). Even if the squared gaps have contracted,
+\eqref{eq:ab} bounds its decrease per step by
+\((3/50)s\eta+O(s\eta^2(s+|c_1|))\) using the Taylor
+estimate of Lemma~\ref{lem:clock}. Flow satisfies the
+corresponding derivative bound. The total loss before the
+horizon is at most \((21/25)P+o(1)<I\).
+The clock change needed to reach \(-\delta_s\) tends to
+\(-I\), so the negative leg stays at \(|c_1|=O(s)\).
+While positive, \(\dot c_1\le-c_1^2/25\), or
+\(c_1^+\le c_1-\eta c_1^2/25\).
+Taking reciprocals on the positive part shows that
+\(|c_1|=O(s)\) after any fixed positive elapsed scaled time
+within this interval. In particular \(\int |k_1|\,d\tau=o(1)\)
+on the stopped interval: its initial scaled subinterval of
+arbitrarily small fixed length has uniformly bounded
+integrand, and after this it is \(O(s^3)\).
+
+The coefficients of features 2 and 4 are again
+\(O(\delta_s^3)\) up to their cutoffs. Equations
+\eqref{eq:etrack} and \eqref{eq:clock} allow replacement of
+their clock slopes by the last row of \eqref{eq:table} to
+uniform integrated error \(o(1)\). Their negative
+boundary times from entry are
+\[
+ L_2=\frac{100}{13}(M-2P/5),\qquad
+ L_4=\frac{500}{49}(M-21P/25).
+ \tag{9}\label{eq:times}
+\]
+Both are positive, \(L_4<L_2\) is equivalent to
+\(\rho<35/16\), and \(L_4<55P/4<14P\).
+The boundary-hit comparison now gives a negative hit
+of feature 4 at scaled time \(L_4+o(1)\) from entry.
+Feature 2 is still interior and feature 1 is already \(O(s)\).
+Feature 4 reaches \(-b_*\) in scaled time \(o(1)\);
+the other inactive blocks stay \(O(s)\) and the feature 3
+tracking band persists. Again the ramp conditions hold
+by first exit, from \eqref{eq:track}, the drive signs, and
+the \(O(s)\) comparison.
+The first two factors of feature 4 have stayed positive, and the squared gaps of feature 4 are
+\(O(s^2)\), so at the end of this ramp the fourth block is within \(o(1)\) of a block of the form
+\((u,u,-u)\) with \(u>0\). Such a block is not balanced in the sense of \eqref{eq:finite}, but it is the
+image of the balanced block \((-u,-u,-u)\) under the following symmetry.
+
+\begin{lemma}\label{lem:sym}
+Let \(S\) act on \(\theta\) by \((a_4,b_4,c_4)\mapsto(-a_4,-b_4,c_4)\) and leave the other blocks fixed. Then
+\(S\) is an orthogonal involution with \(F\circ S=F\), and \(S\) commutes with gradient descent at every step and
+with gradient flow. It preserves \(k\), the residual, the mobilities \(D_i\) and the squared gaps.
+\end{lemma}
+
+\begin{proof}
+\(S\) preserves \(k_4=a_4b_4c_4\), hence \(k\) and \(F\). Since \(S=S^\top=S^{-1}\), differentiating
+\(F(S\theta)=F(\theta)\) gives \(\nabla F(S\theta)=S\nabla F(\theta)\), so
+\(S(\theta-\eta\nabla F(\theta))=S\theta-\eta\nabla F(S\theta)\), and the same identity holds for the flow
+vector field. The mobilities and the squared gaps are functions of the squares of the factors and of \(k\).
+\end{proof}
+
+Apply \(S\) to the state at the end of the ramp. By Lemma~\ref{lem:sym} the transformed trajectory is again a
+descent (or flow) trajectory with the same residual. It is within \(o(1)\) of a compact balanced family in the third
+row of \eqref{eq:finite}, with the two inactive blocks of order \(s\), and the finite-time argument for that row
+applies to it. Applying \(S\) again, the original trajectory enters any prescribed neighborhood of
+\(\theta_*\) defined in Section~\ref{sec:final}, with \(|c_1|+|c_2|=O(s)\).
+
+\section{Convergence after the final transition}\label{sec:final}
+Write \(q=(10/49)^{1/3}\) and \(\theta_*\) for the state with blocks
+\(0\) for features 1 and 2, \((u_3,u_3,u_3)\) with \(u_3=(10/7)^{1/3}\) for feature 3 and \((q,q,-q)\) for
+feature 4, so that \(k(\theta_*)=(0,0,10/7,-10/49)\). In a closed ball of fixed sufficiently small
+radius about \(\theta_*\), both \(D_3,D_4\) are bounded
+away from zero uniformly. The columns \(v_3,v_4\) are
+independent. The symmetric matrix in \eqref{eq:res} therefore
+has lower and upper positive eigenvalue bounds
+\(\lambda,\Lambda\), uniformly in this ball for both methods.
+Here the bounds are on \(A\operatorname{diag}(D_i)A^\top\).
+Take \(\eta_0\Lambda\le1\). Then the residual norm contracts
+by a factor at most \(1-\eta\lambda\) per descent step and
+by \(\exp(-\lambda t)\) over flow intervals inside the ball.
+The cumulative movement of the factors from an entry state
+is at most \(C_3\norm{r_{\rm in}}/\lambda\), since on the ball
+their speed or displacement divided by step size is bounded
+by \(C_3\norm r\). This bound includes a possible exit step.
+If entry is sufficiently close to \(\theta_*\), first exit
+is impossible. The third row of \eqref{eq:finite}, carried over by Lemma~\ref{lem:sym}, gives
+such entry with \(|c_1|+|c_2|=O(s)\).
+
+The geometric or exponential tail gives convergence of all
+factors and a zero limiting residual. For either inactive
+block the speed or displacement divided by step size is
+bounded by a constant times \(\norm r(s+|c_i|)^2\).
+Up to its first exit from a ball \(|c_i|\le C_4s\) with
+\(C_4\) strictly greater than the entry ratio, the total
+displacement is \(O(s^2)\), since the residual integral is
+bounded by \(\norm{r_{\rm in}}/\lambda\). This excludes the
+exit and gives limiting coefficients \(k_1,k_2=O(s^3)\).
+The two independent columns then give
+\((k_3,k_4)=(10/7,-10/49)+O(s^3)\) at the limiting state.
+All arguments apply at fixed \(\eta\) in the asserted interval,
+and also to flow. This proves Theorem~\ref{thm:main}.
+
+\begin{remark}\label{rem:ratio}
+The strict inequality \(\rho<35/16\) of \eqref{eq:ratio} decides that feature~4 activates before feature~2: by
+\eqref{eq:times}, \(L_2-L_4=(1600/637)(35P/16-M)\), and at \(\rho=35/16\) the two nominal hits coincide. The proof of
+\eqref{eq:ratio} has little room: \(2/(\pi\sqrt3)\approx0.3676\) against \(19/51\approx0.3725\). Both
+estimates it combines overstate \(J/I\): \(J\le h(0)\) bounds a decreasing integrand by its largest value, and
+\(I\ge\pi/(2\sqrt8)\) keeps only the larger factor of \(h\).
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Other initializations.} The proof uses the initialization \(s(3,2,1)\) in every feature through the two
+gap parameters \(8\) and \(3\) in \(D_0\), and the clocks \(P,M\) depend on them only through \(h\). For a
+generic direction \((a_0,b_0,c_0)\) with distinct moduli, the flow limit is given by
+\cite[Corollary~4.6]{zhao} with weights computed from the two gaps. Does gradient descent with a fixed small step have
+the same iterated limit for every such direction and every data set for which the recursive algorithm of
+\cite{zhao} has no ties? The argument here is a chain of finitely many transitions, each checked on the data; a general
+statement needs the transitions to be controlled without knowing their order in advance.
+
+\item \emph{Ties.} At \(\rho=35/16\) features 2 and 4 would reach their boundaries at the same scaled time. What is
+the fixed-step limit, if it exists, for data at which the recursive algorithm of \cite{zhao} has a tie? The stopping
+comparisons in the proof need a strict margin at each event.
+
+\item \emph{Larger steps.} The step bound \(\eta_0\) comes from finitely many boxes and is not explicit. Is the
+conclusion true for every step \(\eta<2/\Lambda_*\), where \(\Lambda_*\) is the largest eigenvalue of
+\(A\operatorname{diag}(m_i(\theta_*))A^\top\), the stability threshold of the final contraction? For larger
+steps the positivity of the factors \(a,b\) can fail (a step with \(\eta g=-3/2\) on the unscaled block \((3,2,1)\) sends
+\(a\) to \(0\)), and the conservation laws used in Section~\ref{sec:clocks} break down.
+
+\item \emph{Tied factors.} With \(s(1,1,1)\) in every feature, each block stays balanced under flow and a positively
+initialized feature cannot become negative, so the flow limit is different. For tied initializations Bartolomaeus
+and Rauhut~\cite{br} prove convergence of gradient descent to a global minimizer. Can their analysis be combined with
+the clocks used here to describe the iterated limit for differences of tied powers?
+
+\item \emph{Stochastic and adaptive methods.} Zhao et al.~\cite[Section~8.1]{zhao} also mention adaptive methods. For
+stochastic gradient descent on this example, with one of the two samples drawn at each step, is the iterated limit
+almost surely the same? The residual contraction of the last step survives in expectation, but the stopped clocks of
+the earlier phases are deterministic.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\sloppy The script \texttt{check\_exact.py} (Python~3, exact rational arithmetic, standard library only) checks the projection
+table, the column minors, the restricted least-squares fits of \eqref{eq:finite}, the clock-order boundary, the dual
+certificate of the flow limit and the boundary cases of the single-block update. The script \texttt{verify.py} checks the
+update identities \eqref{eq:mob} and runs gradient descent three times, at initialization scales \(0.003\) and \(0.001\) and steps \(0.04\) and \(0.02\), recording the order and signs of the activations.
+Their outputs are \texttt{CHECK.log} and \texttt{VERIFY.log}. All are distributed with the source files at
+\url{https://github.com/yspennstate/fixed-step-gradient-descent-reaches-the-flow-limit-in-an-untied-cubic-diagonal-network}. The work used Math
+Brain~\cite{MathBrainRepo}.\par}
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project and its list of problems, from which the question of Zhao et al.~\cite[Section~8.1]{zhao} was taken. An OpenAI
+Codex session (model gpt-6.2-sol) wrote the proof and
+\texttt{verify.py}. A second Codex session of the same model, given the manuscript as a blind auditor, checked the
+argument section by section, derived the flow limit independently by a convex dual certificate, supplied the symmetry argument of Lemma~\ref{lem:sym} for the final transition, and wrote
+\texttt{check\_exact.py}. A Claude Opus 5.5 (Anthropic) session, which consulted a second Claude model acting as
+reviewer, checked the correction and the capacity inequality by hand, checked the statements cited from \cite{zhao},
+\cite{br}, \cite{wah} and \cite{lmrvv} against the sources, and wrote the present text and the open problems. The flow
+theory, the example and the recursive algorithm are due to Zhao, Wang, Yang, Bai and Zhang~\cite{zhao}; the new part is
+the fixed-step statement of Theorem~\ref{thm:main}. No proof assistant was used. The human author directed and
+authorized the final release of this paper, stands behind every mathematical claim, citation and any remaining error,
+and assumes full and sole scholarly responsibility.
+
+\appendix
+\section{Notation}\label{app:notation}
+\begin{tabular}{p{0.32\linewidth}p{0.62\linewidth}}
+\toprule
+ Symbol & Meaning\\
+\midrule
+ \(A,v_i,y,F,\theta\) & Data matrix, column, response, loss, and factor state.\\
+ \(i,j,a_i,b_i,c_i,k_i\) & Feature indices, its factors, and their product.\\
+ \(s,\eta,\eta_0,n,t,\tau\) & Initialization scale, step and step bound, update index, physical and scaled time.\\
+ \(r,g_i,I_2\) & Residual, column--residual inner products, and the identity on \(\R^2\).\\
+ \(d,m,D,D_0,B\) & Scalar update amount, squared-product sum, mobility, initial-gap bound on \(ab\), and box bound.\\
+ \(h,H_s,I,J,P,M,\rho\) & Clock integrand and clock, two integrals, positive and negative clock capacities, and their ratio.\\
+ \(\delta_s,b_*,\sigma,\kappa,x\) & Small cutoff, fixed ramp magnitude, ramp sign, lower drive bound, and signed factor magnitude.\\
+ \(\mu_j,r_j,e,w,E,\alpha\) & Projected coefficient and residual, tracking error, forcing, band radius, and contraction coefficient.\\
+ \(u,L_2,L_4,\theta_*\) & Common factor of a block, nominal boundary times, and the interpolating state of Section~\ref{sec:final}.\\
+ \(k_*,p\) & Flow limit and its dual certificate (Remark~\ref{rem:dual}).\\
+ \(S,q\) & Sign change of the first two factors of feature 4 (Lemma~\ref{lem:sym}), and \((10/49)^{1/3}\).\\
+ \(\lambda,\Lambda,r_{\rm in}\) & Spectral bounds on the residual operator and residual at entry.\\
+ \(C,C_1,C_2,C_3,C_4\) & Positive constants independent of \(s\).\\
+ \(O(\cdot),o(\cdot),(\cdot)^+,\dot{\phantom{x}}\) & Bounds as \(s\downarrow0\), next update, and flow differentiation.\\
+\bottomrule
+\end{tabular}
+
+\begin{thebibliography}{9}
+\bibitem{br} W.~Bartolomaeus and H.~Rauhut, Implicit bias of (stochastic) gradient descent on deep linear diagonal
+networks, arXiv:2610.39717, 2026.
+\bibitem{lmrvv} H.~Labarri\`ere, C.~Molinari, L.~Rosasco, C.~Vega and S.~Villa, Optimization insights into deep
+diagonal linear networks, arXiv:2412.16765, 2024.
+\bibitem{wah} J.~S.~Wind, V.~Antun and A.~C.~Hansen, Implicit regularization in AI meets generalized hardness of
+approximation in optimization -- sharp results for diagonal linear networks, arXiv:2307.07410, 2023.
+\bibitem{zhao} J.~Zhao, J.~Wang, J.~Yang, Z.~Bai and Y.~Zhang, Gradient flow dynamics and implicit bias of diagonal
+linear networks under infinitesimal initialization, arXiv:2607.12332, 2026.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
