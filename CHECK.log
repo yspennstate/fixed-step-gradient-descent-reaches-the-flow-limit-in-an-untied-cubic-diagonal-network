@@ -1,0 +1,11 @@
+Projection coefficients: 4/5 7/5
+Correlation row: 1 1/2 7/10 0
+Correlation row: 0 -3/10 1/10 -7/25
+Correlation row: -1/20 -13/100 0 -49/500
+Restricted fits on {1,3} and {3,4}: (-2/5, 2) and (10/7, -10/49).
+Column minors: 3/4 -1/4 7/10 -13/20 7/20 49/100
+Clock ordering and tie at M/P = 35/16 checked.
+Flow dual certificate checked, including the vanishing slack at the tie.
+Update and symmetry checked on 125 blocks at 3 scalar steps.
+Large-step a+ at d = -3/2 and -2: 0 -1
+The small tied-block step preserves its positive sign.
