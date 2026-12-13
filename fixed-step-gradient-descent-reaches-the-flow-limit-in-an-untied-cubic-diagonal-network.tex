@@ -36,7 +36,9 @@ feature under a change of sign of two of its factors.
 
 Diagonal linear networks are a standard model for the implicit bias of gradient methods. With a small initialization,
 gradient flow learns one coordinate at a time, and its limit as the initialization scale tends to zero minimizes a
-weighted $\ell_1$-type objective among the interpolating predictors. Zhao, Wang, Yang, Bai and Zhang~\cite{zhao} proved
+weighted $\ell_1$-type objective among the interpolating predictors. For two-layer diagonal networks this incremental
+learning was established by Berthier~\cite{berthier} and described as saddle-to-saddle dynamics by Pesme and
+Flammarion~\cite{pf}. Zhao, Wang, Yang, Bai and Zhang~\cite{zhao} proved
 such a characterization for deep diagonal networks and general two-layer diagonal networks under generic
 initialization directions: the flow follows a recursive algorithm \cite[Theorem~4.5]{zhao}, and its limit minimizes
 $\sum_i(t_i^+k_i^++t_i^-k_i^-)$ subject to interpolation, with weights $t_i^\pm$ determined by the initialization
@@ -46,7 +48,9 @@ the settings being gradient descent and adaptive methods. They also point out \c
 invariant manifolds on which their analysis rests are curved in general, so that gradient descent does not preserve
 them exactly, and that this is visible in their experiments.
 
-For gradient descent on diagonal networks, Bartolomaeus and Rauhut~\cite{br} treat parameterizations in which the
+For two-layer diagonal networks, Even, Pesme, Gunasekar and Flammarion~\cite{epgf} treat gradient descent and
+stochastic gradient descent with macroscopic step sizes and describe the implicit regularization of their limits.
+For gradient descent on deep diagonal networks, Bartolomaeus and Rauhut~\cite{br} treat parameterizations in which the
 predictor is a coordinatewise power of one vector, or a difference of two such powers, and prove convergence to a global
 minimizer under step-size assumptions \cite[Theorem~3.11]{br}. Wind, Antun and Hansen~\cite{wah} compare gradient
 descent with gradient flow for diagonal networks at a fixed initialization, with a step-size bound that depends on the
@@ -614,6 +618,11 @@ and assumes full and sole scholarly responsibility.
 \end{tabular}
 
 \begin{thebibliography}{9}
+\bibitem{berthier} R.~Berthier, Incremental learning in diagonal linear networks, J. Mach. Learn. Res. 24 (2023), no.~171,
+1--26; arXiv:2208.14673.
+\bibitem{epgf} M.~Even, S.~Pesme, S.~Gunasekar and N.~Flammarion, (S)GD over diagonal linear networks: implicit
+regularisation, large stepsizes and edge of stability, arXiv:2302.08982, 2023.
+\bibitem{pf} S.~Pesme and N.~Flammarion, Saddle-to-saddle dynamics in diagonal linear networks, arXiv:2304.00488, 2023.
 \bibitem{br} W.~Bartolomaeus and H.~Rauhut, Implicit bias of (stochastic) gradient descent on deep linear diagonal
 networks, arXiv:2610.39717, 2026.
 \bibitem{lmrvv} H.~Labarri\`ere, C.~Molinari, L.~Rosasco, C.~Vega and S.~Villa, Optimization insights into deep
