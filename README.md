@@ -11,3 +11,5 @@ Zhao, Wang, Yang, Bai and Zhang characterized the limit of gradient flow on diag
 - `verify.py`: the update identities, structural checks of the TeX source, and three gradient-descent runs at initialization scales 0.003 and 0.001 and steps 0.04 and 0.02; output in `VERIFY.log`.
 
 Both scripts need only Python 3 and its standard library.
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25137454 (all versions); current version https://doi.org/10.5281/zenodo.25158899
