@@ -1,5 +1,7 @@
 # Fixed-step gradient descent reaches the flow limit in an untied cubic diagonal network
 
+Zenodo: [doi:10.5281/zenodo.25137454](https://doi.org/10.5281/zenodo.25137454) (all versions).
+
 Yitzchak Shmalo
 
 Zhao, Wang, Yang, Bai and Zhang characterized the limit of gradient flow on diagonal linear networks as the initialization scale tends to zero, and asked to what extent their results extend to gradient descent. We treat one instance of this question: a depth-three diagonal network with four features and untied factors, initialized at $s(3,2,1)$ in every feature, on the two-sample example of their experiments. We prove that for every sufficiently small fixed step, gradient descent converges for all small $s>0$, and its limiting predictor tends, as $s\to0$, to the vector $(0,0,10/7,-10/49)$ that gradient flow reaches. The proof follows the incremental learning phases one at a time with stopped clocks. It uses conservation laws that gradient descent satisfies only approximately, and the symmetry of each feature under a change of sign of two of its factors.
