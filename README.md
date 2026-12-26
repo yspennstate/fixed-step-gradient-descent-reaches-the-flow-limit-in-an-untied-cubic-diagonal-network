@@ -8,7 +8,7 @@ Zhao, Wang, Yang, Bai and Zhang characterized the limit of gradient flow on diag
 
 ## Files
 
-- `fixed-step-gradient-descent-reaches-the-flow-limit-in-an-untied-cubic-diagonal-network.tex`, `fixed-step-gradient-descent-reaches-the-flow-limit-in-an-untied-cubic-diagonal-network.pdf`: the paper.
+- `fixed-step-gradient-descent-reaches-the-flow-limit-in-an-untied-cubic-diagonal-network.tex`, [`fixed-step-gradient-descent-reaches-the-flow-limit-in-an-untied-cubic-diagonal-network.pdf`](fixed-step-gradient-descent-reaches-the-flow-limit-in-an-untied-cubic-diagonal-network.pdf): the paper.
 - `check_exact.py`: exact rational checks of the projections, the column minors, the restricted fits, the clock-order boundary, the dual certificate of the flow limit and the single-block update; output in `CHECK.log`.
 - `verify.py`: the update identities, structural checks of the TeX source, and three gradient-descent runs at initialization scales 0.003 and 0.001 and steps 0.04 and 0.02; output in `VERIFY.log`.
 
